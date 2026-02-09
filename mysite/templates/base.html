@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+{% load static %}
+{% load cars_tags %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link type="text/css" href="{% static 'cars/css/styles.css' %}" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <a href="/" class="logo">
+                    <i class="fas fa-car"></i>
+                    <span class="logo-text">CarSite</span>
+                </a>
+            </div>
+
+            <nav class="main-nav">
+                <ul class="mainmenu">
+                    {% for item in mainmenu %}
+                    <li><a href="{% url item.url_name %}">{{ item.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="user-area">
+                {% if user.is_authenticated %}
+                <div class="user-info">
+                    <a href="{% url 'users:profile' %}" class="fas fa-user-circle"></a>
+                    <a href="{% url 'users:profile' %}" class="username">{{ user.username }}</a>
+                    <form method="post" action="{% url 'users:logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="auth-links">
+                    <a href="{% url 'users:login' %}" class="btn-login">Войти</a>
+                    <a href="{% url 'users:register' %}" class="btn-register">Регистрация</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Основная структура с сайдбаром и контентом -->
+    <div class="site-container">
+        <!-- Сайдбар -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-filter"></i>
+                    Категории
+                </h3>
+                <div class="categories-list-wrapper">
+                    {% show_categories cat_selected %}
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-tags"></i>
+                    Теги
+                </h3>
+                {% show_all_tags %}
+            </div>
+
+            <div class="sidebar-footer">
+                <p>&copy; {% now "Y" %} CarSite</p>
+            </div>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Хлебные крошки будут вставляться здесь если определены в дочерних шаблонах -->
+                {% block breadcrumbs %}{% endblock %}
+
+                <!-- Основной контент -->
+                <div class="content-area">
+                    {% block content %} {% endblock %}
+                </div>
+
+                <!-- Навигация -->
+                {% block navigation %} {% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+l2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

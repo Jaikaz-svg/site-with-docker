@@ -1,0 +1,8 @@
+{% if tags %}
+    <p class="fst-italic font-monospace">Теги:</p>
+    <ul class="tags-list">
+        {% for i in tags %}
+        <li><a href="{{i.get_absolute_url}}" role="button">{{i.tag}}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}

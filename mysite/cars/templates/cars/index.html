@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{title}}</h1>
+
+<ul>
+    {% for post in posts %}
+    <li><div class="article-panel">
+    <p class="first">Категория: {{post.cat.name}} | Автор: {{ post.author.username|default:"неизвестен" }}</p>
+    <p class="last">Дата: {{post.time_update|date:'d-m-Y'}}</p>
+    </div>
+        {% if post.photo %}
+        <p><img class="img-article-left thumb" src="{{ post.photo.url }}"></p>
+        {% endif %}
+        <h2>
+            {{ post.title }}
+        </h2>
+        <p>{{ post.content| linebreaks | truncatewords:100 }}</p>
+        <p><a href="{{ post.get_absolute_url }}">Читать статью</a></p>
+        {% if not forloop.last %}
+            <hr>
+        {% endif %}
+    </li>
+    {%endfor%}
+</ul>
+
+{% endblock %}
+
+{% block navigation %}
+{% if page_obj.has_other_pages %}
+<nav class="list-pages">
+    <ul>
+        {% if page_obj.has_previous %}
+        <li class="page-num">
+            <a href="?page={{ page_obj.previous_page_number }}">&lt;</a>
+        </li>
+        {% endif %}
+        {% for p in paginator.page_range %}
+                   {% if page_obj.number == p %}
+        <li class="page-num page-num-selected">{{ p }}</li>
+                   {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2  %}
+        <li class="page-num">
+            <a href="?page={{ p }}">{{ p }}</a>
+        </li>
+                   {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li class="page-num">
+            <a href="?page={{ page_obj.next_page_number }}">&gt;</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% endif %}
+{% endblock %}

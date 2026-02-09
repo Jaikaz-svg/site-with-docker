@@ -1,0 +1,9 @@
+<div class="list-group list-group-horizontal">
+    {% for item in cats %}
+    {% if item.id == cat_selected %}
+    <li class="list-group-item active" aria-current="true">{{item.name}}</li>
+    {% else %}
+    <li><a href="{{ item.get_absolute_url }}" class="list-group-item list-group-item-action"> {{ item.name }}</a></li>
+    {% endif %}
+    {% endfor %}
+</div>
